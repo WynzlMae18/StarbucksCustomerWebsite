@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starbucks PH | Digital Experience Workspace</title>
+    <!-- FontAwesome Icons for UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-brand: #006241;
+            --secondary-brand: #1e3932;
+            --accent-gold: #cba258;
+            --background-light: #f7f7f7;
+            --text-dark: #212121;
+            --gray-border: #eaeaea;
+            --card-bg: white;
+        }
+
+        /* Reserve Theme Override Class */
+        body.reserve-theme {
+            --primary-brand: #cba258;
+            --secondary-brand: #111111;
+            --background-light: #121212;
+            --text-dark: #f7f7f7;
+            --gray-border: #2a2a2a;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "SoDo Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--card-bg);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        #brand-title-text {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: var(--secondary-brand);
+        }
+
+        body.reserve-theme #brand-title-text {
+            color: var(--accent-gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-brand);
+        }
+
+        /* --- TRANSITION OVERLAY LAYER --- */
+        #transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111111;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        #transition-overlay.animate {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overlay-logo-container {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 50%;
+            transform: scale(0);
+        }
+
+        #transition-overlay.animate .overlay-logo-container {
+            animation: logoScale 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes logoScale {
+            0% { transform: scale(0); }
+            40% { transform: scale(1); }
+            80% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+
+        /* --- HERO BANNER LAYOUT --- */
+        .hero-banner {
+            background: var(--secondary-brand);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 80px;
+            gap: 40px;
+            flex-wrap: wrap;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .hero-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hero-image-box img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        /* --- INTERACTIVE SIGNATURE WORKSPACE --- */
+        .interactive-workspace {
+            max-width: 900px;
+            margin: 60px auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            text-align: center;
+            border: 1px solid var(--gray-border);
+        }
+
+        .interactive-workspace h2 {
+            color: var(--secondary-brand);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--primary-brand);
+            color: var(--primary-brand);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary-brand);
+            color: var(--background-light);
+        }
+
+        .sticker-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            min-height: 130px;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.02);
+            border-radius: 12px;
+            border: 1px dashed var(--gray-border);
+        }
+
+        .sticker {
+            background: var(--card-bg);
+            border: 2px solid var(--gray-border);
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 120px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sticker:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-brand);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .sticker.selected {
+            border-color: var(--primary-brand);
+            background: rgba(203, 162, 88, 0.05);
+            box-shadow: 0 0 0 2px var(--primary-brand);
+        }
+
+        .sticker-img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .sticker-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: center;
+            word-wrap: break-word;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2; /* Add this to resolve the compatibility warning */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .display-pod {
+            background: rgba(0,0,0,0.01);
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .showcase-frame {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.02);
+            padding: 10px;
+            border: 1px solid var(--gray-border);
+        }
+        body.reserve-theme .showcase-frame {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* --- SCREEN GRID GENERAL & CARDS --- */
+        .page-view {
+            display: none;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-view.active-screen {
+            display: block;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--gray-border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin: 0 auto 15px auto;
+        }
+
+        .product-card h3 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .product-card p {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            opacity: 0.7;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .card-meta {
+            border-top: 1px solid var(--gray-border);
+            padding-top: 10px;
+            margin-top: auto;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary-brand);
+            font-size: 1rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        body.reserve-theme .price-tag {
+            color: var(--accent-gold);
+        }
+
+        /* Roast Badges styling for Coffee Beans page */
+        .roast-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .roast-badge.blonde-roast {
+            background: #fff3cd;
+            color: #b97d10;
+        }
+        .roast-badge.medium-roast {
+            background: #e2d7cd;
+            color: #5a4b3c;
+        }
+        .roast-badge.dark-roast {
+            background: #362d26;
+            color: #f7f7f7;
+        }
+
+        /* --- REGIONAL PH BRANCHES SYSTEM --- */
+        .search-filter-box {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-input {
+            flex: 1;
+            min-width: 260px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--gray-border);
+            background: var(--card-bg);
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .branch-card {
+            background: var(--card-bg);
+            border-left: 5px solid var(--primary-brand);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--gray-border);
+            border-right: 1px solid var(--gray-border);
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .branch-info h3 {
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .branch-info p {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+
+        .tag-pill {
+            background: rgba(0, 98, 65, 0.08);
+            color: var(--primary-brand);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        body.reserve-theme .tag-pill {
+            background: rgba(203, 162, 88, 0.15);
+            color: var(--accent-gold);
+        }
+
+        /* --- RESERVE SCREEN --- */
+        .reserve-hero {
+            background: #111111;
+            color: #ffffff;
+            padding: 60px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--accent-gold);
+            margin-bottom: 40px;
+        }
+
+        .reserve-hero h2 {
+            color: var(--accent-gold);
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .reserve-subheading {
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+            border-bottom: 1px solid var(--gray-border);
+            padding-bottom: 10px;
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+
+        /* --- MISSION ARCHIVE STORY --- */
+        .story-block {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--gray-border);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .story-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .story-text h3 {
+            color: var(--primary-brand);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        body.reserve-theme .story-text h3 {
+            color: var(--accent-gold);
+        }
+
+        .story-text p {
+            line-height: 1.7;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN HEADER MODULE -->
+    <header>
+        <div class="logo-area" onclick="navigateTo('home')">
+            <img src="assets/StarbucksLogo.png" class="logo-svg" alt="Starbucks Logo">
+            <span id="brand-title-text">STARBUCKS</span>
+        </div>
+        <nav>
+            <a onclick="navigateTo('home')" id="nav-home" class="active">Home</a>
+            <a onclick="navigateTo('menu')" id="nav-menu">Starbucks Coffee Bean</a>
+            <a onclick="navigateTo('branches')" id="nav-branches">PH Branches</a>
+            <a onclick="navigateTo('about')" id="nav-about">Our Mission</a>
+            <a onclick="navigateTo('reserve')" id="nav-reserve" style="color: #cba258;"><i class="fa-solid fa-star"></i> Reserve</a>
+        </nav>
+    </header>
+
+    <!-- TRANSITION OVERLAY LAYER -->
+    <div id="transition-overlay">
+        <img src="assets/StarbucksLogo.png" class="overlay-logo-container" alt="Starbucks Transition Logo">
+    </div>
+
+    <!-- 1. HOME SCREEN SECTION -->
+    <main id="screen-home" class="page-view active-screen">
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h1>Drift into joy</h1>
+                <p>Savor the perfect balance of premium artisan roasts paired with freshly baked local pastries. Step in and discover your next routine escape.</p>
+                <button class="hero-btn" onclick="navigateTo('menu')">Explore Coffee Beans</button>
+            </div>
+            <div class="hero-image-box">
+                <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQ89JxYBSTN5eNEWuiuGZTWEHuQEWK00xLDD2pIx_NGg00k2lLn0NfMKwHR5dcfTgW7RfjXL_l5Bn0p2yw" alt="Starbucks Coffee Cup Marketplace">
+            </div>
+        </div>
+
+        <!-- TWO-STEP INTERACTIVE SIGNATURE SIP WORKSPACE -->
+        <div class="interactive-workspace">
+            <h2>What is Your Signature Sip?</h2>
+            <p style="color: #666; margin-bottom: 25px;">Select your preferred beverage type below, then click a sticker variant to discover its custom flavor profile and pastry pairing.</p>
+            
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="switchCategory('espresso', this)">Espresso Drinks</button>
+                <button class="tab-btn" onclick="switchCategory('frappuccino', this)">Frappuccino® Blended</button>
+                <button class="tab-btn" onclick="switchCategory('coldbrew', this)">Cold Brew & Nitro</button>
+                <button class="tab-btn" onclick="switchCategory('brewed', this)">Brewed Coffee</button>
+                <button class="tab-btn" onclick="switchCategory('teavana', this)">Teavana™ Tea</button>
+                <button class="tab-btn" onclick="switchCategory('refreshers', this)">Refreshers™</button>
+                <button class="tab-btn" onclick="switchCategory('chocolate', this)">Chocolate & More</button>
+            </div>
+            
+            <div class="sticker-container" id="dynamic-sticker-list">
+                <!-- Javascript dynamically renders local drinks here based on the category tabs above -->
+            </div>
+
+            <div class="display-pod" id="sticker-display">
+                <p style="color:#777; font-style:italic;">Pick a signature sticker variant above to pair your sip perfectly.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 2. STARBUCKS COFFEE BEAN SCREEN -->
+    <div id="screen-menu" class="page-view">
+        <h2 style="color:var(--text-dark); font-size: 2rem;">Starbucks® Coffee Beans</h2>
+        <p style="color:#666; margin-bottom: 10px;">Explore our official packaged whole bean masterworks, tracking roast heritage timelines and craft profiles.</p>
+        
+        <div id="full-menu-grid-target" class="grid-layout">
+            <!-- Dynamically populated with whole coffee beans data -->
+        </div>
+    </div>
+
+    <!-- 3. PH BRANCHES LOCATOR SCREEN -->
+    <div id="screen-branches" class="page-view">
+        <h2 style="color:var(--text-dark); font-size: 2rem;">Philippine Store Locations</h2>
+        <p style="color:#666;">Locate your nearest store sanctuary around Metro Manila and provinces.</p>
+        
+        <div class="search-filter-box">
+            <input type="text" id="branch-search" class="filter-input" placeholder="Search branches by city or store name..." onkeyup="filterBranches()">
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;" id="branches-list-wrapper">
+            <div class="branch-card">
+                <div class="branch-info">
+                    <h3>BGC Corporate Center</h3>
+                    <p><i class="fa-solid fa-location-dot" style="color:#aaa; margin-right:5px;"></i> 30th St corner 11th Ave, Bonifacio Global City, Taguig</p>
+                    <span class="tag-pill">Core Store</span>
+                </div>
+                <div style="color:var(--primary-brand); font-weight:700;">Open until 11:00 PM</div>
+            </div>
+            <div class="branch-card">
+                <div class="branch-info">
+                    <h3>Makati No. 6750</h3>
+                    <p><i class="fa-solid fa-location-dot" style="color:#aaa; margin-right:5px;"></i> Ayala Avenue, Makati City</p>
+                    <span class="tag-pill">Heritage Site</span>
+                </div>
+                <div style="color:var(--primary-brand); font-weight:700;">Open 24 Hours</div>
+            </div>
+            <div class="branch-card">
+                <div class="branch-info">
+                    <h3>Intramuros Manila</h3>
+                    <p><i class="fa-solid fa-location-dot" style="color:#aaa; margin-right:5px;"></i> Plaza San Luis Complex, Intramuros, Manila</p>
+                    <span class="tag-pill">Historical Store</span>
+                </div>
+                <div style="color:var(--primary-brand); font-weight:700;">Open until 10:00 PM</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. OUR MISSION & HERITAGE SCREEN -->
+    <div id="screen-about" class="page-view">
+        <h2 style="color:var(--text-dark); font-size: 2rem; margin-bottom: 20px;">Our Heritage & Values</h2>
+        
+        <div class="story-block">
+            <div class="story-text">
+                <h3>Our Mission & Vision</h3>
+                <p><strong>Mission:</strong> To inspire and nurture the human spirit—one person, one cup, and one neighborhood at a time.</p>
+                <p><strong>Vision:</strong> To be the premier purveyor of the finest coffee in the world while maintaining our uncompromising principles as we grow.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="story-text">
+                <h3>Our Core Values</h3>
+                <p>We deliver performance through the lens of humanity, guided by: <strong>Craft, Results, Courage, Belonging, and Joy</strong>. We actively listen, treat each other with dignity and care, and take pride in our work to create a culture of warmth and inclusion.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="story-text">
+                <h3>Our Promises</h3>
+                <p>We commit to the mutual success of our partners, customers, farmers, communities, shareholders, and the environment. Our Customer Promise is to serve the world's finest coffee with a moment of connection in every cup.</p>
+            </div>
+        </div>
+
+        <div class="story-block" style="border-left: 5px solid var(--primary-brand);">
+            <div class="story-text">
+                <h3>Starbucks History</h3>
+                <p style="margin-bottom: 12px;">Founded in 1971 at Seattle’s Pike Place Market, Starbucks began as a roaster and retailer of whole bean coffee.</p>
+                
+                <h4 style="color: var(--primary-brand); margin-top: 15px;">Starbucks in the Philippines</h4>
+                <p>In partnership with Rustan Coffee Corporation, the first Starbucks in the Philippines officially opened on <strong>December 4, 1997</strong>, at the 6750 Ayala Avenue in Makati. Despite the Asian financial crisis at the time, the store was met with long queues, marking the beginning of the brand's iconic presence in the country.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. STARBUCKS RESERVE PRESTIGE SCREEN (BLACK & GOLD THEME) -->
+    <div id="screen-reserve" class="page-view">
+        <div class="reserve-hero">
+            <h2>STARBUCKS RESERVE</h2>
+            <p style="color:var(--accent-gold); text-transform:uppercase; font-weight:700; letter-spacing:2px; margin-bottom:10px;">Rare, Small-Batch Coffees Exclusively Roasted</p>
+            <p style="max-width:600px; margin:0 auto; font-size:0.95rem; opacity:0.8; line-height:1.6;">Our single-origin coffees represent the absolute peak profile tier of craft brewing discovered across obscure mountainside origins globally.</p>
+        </div>
+
+        <!-- History and Heritage Concept -->
+        <div class="story-block">
+            <div class="story-text">
+                <h3>The Third Wave Movement & Craft Sourcing</h3>
+                <p style="margin-bottom: 12px;">Launched globally to showcase ultra-premium, small-lot coffees, Starbucks Reserve highlights unique single-origin beans sourced directly from small, family-run estates and remote volcanic soils. Because these coffees are grown in limited yields, they cannot be mass-distributed to standard cafes.</p>
+                <p>Instead, they are sent directly to select Reserve bars where certified <strong>Coffee Masters</strong> (distinguished by their signature black aprons) use advanced brewing apparatus—like the Siphon, Chemex, Clover, and traditional Pour-Over parameters—to pull forward structural flavor complexities.</p>
+            </div>
+        </div>
+
+        <!-- Presence and Footprint Matrix -->
+        <div class="story-block" style="border-left: 5px solid var(--accent-gold);">
+            <div class="story-text">
+                <h3>Presence in the Philippines</h3>
+                <p style="margin-bottom: 15px;">Making its local debut in <strong>2014</strong>, the Starbucks Reserve footprint remains highly selective, numbering roughly **20 to 30 premium locations** across major financial districts and select provincial destinations.</p>
+                <p style="font-size: 0.9rem; font-style: italic; margin-bottom: 15px; opacity: 0.8;">Prime Locations include: Forbestown Road (BGC), The Podium (Ortigas), Greenbelt 3 (Makati), Westgate Center (Alabang), SM North Towers, and Robinsons Magnolia.</p>
+                
+                <hr style="border-color: var(--gray-border); margin: 15px 0;">
+                
+                <h4 style="color: var(--accent-gold); margin-bottom: 6px;"><i class="fa-solid fa-mountain-sun"></i> Flagship Spotlight: Starbucks Reserve Hiraya</h4>
+                <p style="font-size: 0.9rem;">Perched on the ridge cliffs of Tagaytay City, this landmark store offers panoramic view frameworks of Taal Lake and Volcano. It features distinct resort-style architectural styling and functions as a premiere sanctuary showcasing on-site freshly baked artisanal pastries.</p>
+            </div>
+        </div>
+
+        <!-- Exclusive Beverages Grid -->
+        <h3 class="reserve-subheading">Reserve Exclusive Beverages</h3>
+        <div id="reserve-drinks-grid" class="grid-layout">
+            <!-- Dynamically populated via JS -->
+        </div>
+
+        <!-- Exclusive Pastries Grid -->
+        <h3 class="reserve-subheading">Reserve Artisanal Pastries & Food</h3>
+        <div id="reserve-pastries-grid" class="grid-layout">
+            <!-- Dynamically populated via JS -->
+        </div>
+    </div>
+
+    <!-- MAIN APP JAVASCRIPT ARCHITECTURE -->
+    <script>
+        // Placeholders used for easily changing image links later
+        const imgEspresso = "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQ2-uEi_WwC6e8YfHBxZINcppkP1F4O2jucIsLkmdnRSggYNcsUwJIbrrViNaC9cO1sLtM8Zt2WRqBokWQ";
+        const imgFrap = "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSBzH1-oTvZ1FbWyoqcTvr3-FA5h4ONVB5GbUz_7KDb-WTT7olSRsMyxJxPD3m4VBBEqFwgaoHEs0Dwhdg";
+        const imgBrewed = "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRD_LGiLfhpqV7XDHN_Ak1k-4Cf7x1ioXfrr5nH5WxGH0OYlTdCp36AobGRQi5q2CzQ6wP3RjyAKln6wsI";
+        const imgTea = "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTn4dLmdMJEDRAuh57_CnKm03lSEPMGxRenmJ86-CSy9jcZZkcQZyyRdy0qJbQyaVDJIh24nE7Pcgwgd3o";
+        const imgRefresher = "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRheVqMS18Pi9H70uNQxv5HjKeDas9W3OcTF6zAzoldIRmouSMWypGOSr9m6JzJiuzYSOo5eny5JtvIYm0";
+
+        // Exclusive Core Starbucks Philippines Beverage Menu Database Map
+        const signatureData = {
+            espresso: [
+                { name: 'Caffè Americano', label: 'Americano', img: 'assets/espresso/iced/IcedAmericano.jpg', desc: 'Rich, full-bodied espresso shots topped with hot water to create a wonderfully clean layer of crema.', notes: 'Bold Espresso, Crema Layer, Clean Crisp Body', pair: 'Glazed Lemon Loaf Cake' },
+                { name: 'Caffè Latte', label: 'Caffè Latte', img: 'assets/espresso/iced/IcedCaffeLatte.jpg', desc: 'Our dark, rich signature espresso balanced beautifully with smooth steamed milk and a light dust layer of foam.', notes: 'Creamy Steamed Milk, Smooth Balance', pair: 'Classic Butter Croissant' },
+                { name: 'Caffè Mocha', label: 'Caffè Mocha', img: 'assets/espresso/iced/IcedCaffeMocha.jpg', desc: 'Full-bodied espresso combined with bittersweet chocolate mocha sauce and milk, finished with whipped cream.', notes: 'Bittersweet Cocoa, Espresso Depth', pair: 'Dark Chocolate Fudge Brownie' },
+                { name: 'White Chocolate Mocha', label: 'White Mocha', img: 'assets/espresso/iced/IcedWhiteChocolateMocha.jpg', desc: 'Our signature espresso shots mixed perfectly with white chocolate mocha sauce, steamed milk, and whipped cream.', notes: 'Sweet Rich White Chocolate, Creamy Texture', pair: 'Chocolate Chip Cookie' },
+                { name: 'Caramel Macchiato', label: 'Macchiato', img: 'assets/espresso/iced/IcedCaramelMacchiato.jpg', desc: 'Freshly steamed milk with vanilla syrup, marked with espresso and dynamic, buttery crosshatched caramel drizzle.', notes: 'Sweet Caramel Drizzle, Creamy Vanilla Base', pair: 'Glazed Cinnamon Roll' },
+                { name: 'Hazelnut Mocha Macchiato', label: 'Hazelnut Mocha', img: imgEspresso, desc: 'Rich espresso poured over steamed milk and sweet hazelnut syrup, crosshatched with decadent mocha sauce layers.', notes: 'Toasted Hazelnut, Nutty Velvet Mocha', pair: 'Chocolate Doughnut' },
+                { name: 'Flat White', label: 'Flat White', img: 'assets/espresso/hot/FlatWhite.jpg', desc: 'Bold ristretto espresso extractions blended meticulously with steamed whole milk to present a signature microfoam dot.', notes: 'Strong Ristretto Roast, Velvety Dense Microfoam', pair: 'Classic Butter Croissant' },
+                { name: 'Brown Sugar Soymilk Iced Shaken Espresso', label: 'Brown Sugar Shaken', img: imgEspresso, desc: 'Starbucks Blonde Espresso shaken fast with ice and brown sugar notes, topped with smooth, nutty soymilk.', notes: 'Blonde Roast Intensity, Warm Brown Sugar, Soy Creaminess', pair: 'Classic Belgian Waffle' },
+                { name: 'Salted Caramel Soymilk Iced Shaken Espresso', label: 'Salted Car. Shaken', img: imgEspresso, desc: 'Premium espresso shaken over ice with sweet salted caramel syrup accents, leveled with rich soymilk.', notes: 'Savory Salted Caramel, Refreshing Espresso Shake', pair: 'Sausage Roll' },
+                { name: 'Cold Foam Iced Espresso', label: 'Cold Foam Espresso', img: 'assets/espresso/iced/ColdFoamIcedEspresso.jpg', desc: 'Chilled robust espresso shots served beautifully with a structured crown of airy, unsweetened nonfat milk foam.', notes: 'Intense Iced Shot, Airy Froth Texture', pair: 'Savory Chicken Pie' },
+                { name: 'Caffè Misto', label: 'Caffè Misto', img: 'assets/espresso/hot/CaffeMisto.jpg', desc: 'A simple, comforting 1:1 combination of freshly brewed featured coffee and warm steamed milk.', notes: 'Mild Roastiness, Smooth Basic Creaminess', pair: 'Classic Butter Croissant' },
+                { name: 'Espresso', label: 'Espresso Shot', img: 'assets/espresso/hot/Espresso.jpg', desc: 'Our signature core blend roast with intense aroma and a sweet, rich caramelly finish served straight.', notes: 'Concentrated Espresso, Rich Crema Core', pair: 'Dark Chocolate Bar' },
+                { name: 'Espresso Macchiato', label: 'Espresso Macch.', img: 'assets/espresso/hot/EspressoMacchiato.jpg', desc: 'Our intense core espresso shot marked gently with a simple dollop of velvety warm milk foam.', notes: 'Intense Pure Espresso, Tiny Milk Cloud', pair: 'Madeleine Biscuit' },
+                { name: 'Espresso Con Panna', label: 'Con Panna', img: 'assets/espresso/hot/EspressoConPanna.jpg', desc: 'Bold, robust espresso extractions topped beautifully with a mountain cloud of sweet, cool whipped cream.', notes: 'Strong Coffee Roast, Cool Whipped Cream Sweetness', pair: 'Chocolate Chip Cookie' }
+            ],
+            frappuccino: [
+                { name: 'Coffee Frappuccino® Blended Beverage', label: 'Coffee Frap', img: 'assets/blended/coffee-based/CoffeeFrappuccino.jpg', desc: 'Starbucks signature coffee roast blended smoothly with whole milk and crushed ice bases.', notes: 'Classic Clean Coffee, Sweet Icy Finish', pair: 'Chocolate Chip Cookie' },
+                { name: 'Caramel Frappuccino® Blended Beverage', label: 'Caramel Frap', img:'assets/blended/coffee-based/CaramelFrappuccino.jpg', desc: 'Buttery caramel syrup blended clean with coffee, milk, and ice, topped with whipped cream and caramel lines.', notes: 'Rich Caramel Drizzle, Sweet Milky Blend', pair: 'Glazed Cinnamon Roll' },
+                { name: 'Mocha Frappuccino® Blended Beverage', label: 'Mocha Frap', img: 'assets/blended/coffee-based/MochaFrappuccino.jpg', desc: 'Bittersweet chocolate mocha sauce whirled evenly together with milk, coffee, and crushed fresh ice fractions.', notes: 'Deep Cocoa Tones, Smooth Icy Coffee', pair: 'Dark Chocolate Fudge Brownie' },
+                { name: 'White Mocha Frappuccino® Blended Beverage', label: 'White Mocha Frap', img: 'assets/blended/coffee-based/WhiteMochaFrappuccino.jpg', desc: 'Rich white chocolate mocha sauce blended nicely with signature coffee, whole milk, ice, and whipped cream.', notes: 'Sweet White Cocoa, Velvet Coffee Blend', pair: 'Chocolate Chip Cookie' },
+                { name: 'Java Chip Frappuccino® Blended Beverage', label: 'Java Chip Frap', img: 'assets/blended/coffee-based/JavaChipFrappuccino.jpg', desc: 'Coffee blended with premium mocha sauce, milk, chocolate chips, ice, and dynamic whipped cream.', notes: 'Bittersweet Chocolate Crunch, Intense Cocoa', pair: 'Classic Belgian Waffle' },
+                { name: 'Dark Mocha Frappuccino® Blended Beverage', label: 'Dark Mocha Frap', img: 'assets/blended/coffee-based/DarkMochaFrappuccino.jpg', desc: 'Extra dark premium cocoa powder blended clean with coffee roast, milk, and ice under sweet whipped cream.', notes: 'Extra Dark Decadent Chocolate, Deep Roast', pair: 'Dark Chocolate Brownie' },
+                { name: 'Coffee Jelly Frappuccino® Blended Beverage', label: 'Coffee Jelly Frap', img: 'assets/blended/coffee-based/CoffeeJellyFrappuccino.jpg', desc: 'A local favorite: Coffee Frappuccino layered over a generous serving of textured, sweet coffee specialty jelly.', notes: 'Chewy Coffee Jelly cubes, Rich Creamy Icy Base', pair: 'Savory Chicken Sausage Roll' },
+                { name: 'Vanilla Cream Frappuccino® Blended Beverage', label: 'Vanilla Cream', img: 'assets/blended/cream/VanillaCreamFrappuccino.jpg', desc: 'Sweet vanilla bean accents blended clean with fresh milk and ice, finished with fluffy whipped cream.', notes: 'Creamy Rich Vanilla, Caffeine Free Sweetness', pair: 'Glazed Cinnamon Roll' },
+                { name: 'Caramel Cream Frappuccino® Blended Beverage', label: 'Caramel Cream', img:'assets/blended/cream/CaramelCreamFrappuccino.jpg', desc: 'Buttery caramel syrup blended dynamically with milk and ice, topped with whipped cream and golden drizzle.', notes: 'Rich Caramel Swirls, Caffeine Free Base', pair: 'Glazed Lemon Loaf Cake' },
+                { name: 'Chocolate Cream Frappuccino® Blended Beverage', label: 'Chocolate Cream', img:'assets/blended/cream/ChocolateCreamFrappuccino.jpg', desc: 'Bittersweet chocolate sauce blended smoothly with whole milk and ice, topped with whipped cream.', notes: 'Smooth Rich Chocolate Milkshake Vibes', pair: 'Chocolate Doughnut' },
+                { name: 'White Chocolate Cream Frappuccino® Blended Beverage', label: 'White Choc Cream', img: 'assets/blended/cream/WhiteChocolateCreamFrappuccino.jpg', desc: 'Sweet white chocolate mocha sauce mixed clean with milk and ice, crowned with velvety whipped cream.', notes: 'Velvety Sweet White Chocolate, No Caffeine', pair: 'Chocolate Chip Cookie' },
+                { name: 'Chocolate Chip Cream Frappuccino® Blended Beverage', label: 'Choc Chip Cream', img: 'assets/blended/cream/ChocolateChipCreamFrappuccino.jpg', desc: 'Creamy milk base blended up with chocolate chips and mocha sauce fraction, topped with whipped cream.', notes: 'Funtastic Chocolate Crunch, Sweet Milky Base', pair: 'Classic Belgian Waffle' },
+                { name: 'Strawberries & Cream Frappuccino® Blended Beverage', label: 'Strawberries Cream', img: 'assets/blended/cream/StrawberriesandCreamFrappuccino.jpg', desc: 'Strawberry puree ribbons blended together with milk and ice, layered beautifully under whipped cream.', notes: 'Vibrant Strawberry Puree, Creamy Sweetness', pair: 'Glazed Lemon Loaf Cake' },
+                { name: 'Pure Matcha Cream Frappuccino® Blended Beverage', label: 'Matcha Cream', img: 'assets/blended/cream/GreenTeaCreamFrappuccino.jpg', desc: 'Premium ground Japanese green tea matcha blended perfectly with sweet milk and ice, topped with cream.', notes: 'Earthy Green Tea, Sweet Cream Backdrop', pair: 'Savory Chicken Sausage Roll' },
+                { name: 'Chai Tea Cream Frappuccino® Blended Beverage', label: 'Chai Cream', img: 'assets/blended/cream/ChaiTeaCreamFrappuccino.jpg', desc: 'Spiced black tea concentrate containing cardamom and cinnamon blended smoothly with milk, ice, and cream.', notes: 'Warm Baking Spices, Exotic Sweet Herbal Finish', pair: 'Glazed Cinnamon Roll' }
+            ],
+            coldbrew: [
+                { name: 'Cold Brew', label: 'Cold Brew', img: 'assets/brewedcoffee/iced/ColdBrew.jpg', desc: 'Slow-steeped custom blend handcrafted in small batches daily, resulting in an ultra-smooth profile served over ice.', notes: 'Naturally Sweet, Deep Chocolate notes, Crisp', pair: 'Dark Chocolate Fudge Brownie' },
+                { name: 'Vanilla Sweet Cream Cold Brew', label: 'Sweet Cream CB', img: 'assets/brewedcoffee/iced/VanillaSweetCreamColdBrew.jpg', desc: 'Our signature slow-steeped Cold Brew topped with a structured splash of house-made vanilla sweet cream.', notes: 'Smooth Cold Brew, Velvety Sweet Cream, Vanilla Hint', pair: 'Glazed Cinnamon Roll' },
+                { name: 'Salted Caramel Cold Brew', label: 'Salted Caramel CB', img: 'assets/brewedcoffee/iced/SaltedCaramelColdBrew.jpg', desc: 'Signature Cold Brew sweetened with caramel syrup and topped with a savory salted caramel cold foam layer.', notes: 'Savory-Sweet Cream, Bold Cold Coffee Base', pair: 'Sausage Roll' },
+                { name: 'Nitro Cold Brew', label: 'Nitro CB', img: 'assets/brewedcoffee/iced/NitroColdBrew.jpg', desc: 'Our classic Cold Brew infused with nitrogen as it pours to create a velvety, micro-bubble cascading texture.', notes: 'Super Smooth, Naturally Sweet, Nitrogen Crema', pair: 'Classic Butter Croissant' },
+                { name: 'Nitro Vanilla Sweet Cream Cold Brew', label: 'Nitro Sweet Cream', img: 'assets/brewedcoffee/iced/NitroVanillaSweetCreamColdBrew.jpg', desc: 'Nitrogen-infused cold brew coffee served floating beneath our signature velvety vanilla sweet cream.', notes: 'Cascade Infused Smoothness, Light Sweet Vanilla', pair: 'Glazed Cinnamon Roll' },
+                { name: 'Dark Caramel Nitro Cold Brew', label: 'Dark Caramel Nitro', img: 'assets/brewedcoffee/iced/DarkCaramelNitroColdBrew.jpg', desc: 'Nitro Cold Brew drawn softly over rich dark caramel sauce, topped with a thick cold foam sheet.', notes: 'Burnt Dark Caramel, Smooth Nitrogen Foam Accent', pair: 'Chocolate Doughnut' }
+            ],
+            brewed: [
+                { name: 'Hot Brewed Coffee', label: 'Brewed Coffee', img: 'assets/brewedcoffee/HotBrewedCoffee.jpg', desc: 'Freshly brewed daily featured medium or dark roast coffee blends showcasing varied regional highlights.', notes: 'Robust Roasty Aromas, Balanced Everyday Coffee', pair: 'Classic Butter Croissant' }
+            ],
+            teavana: [
+                { name: 'Pure Matcha Latte', label: 'Matcha Latte', img: 'assets/teavana/iced/IcedGreenTeaLatte.jpg', desc: 'Micro-ground pure Japanese green matcha tea smoothly whisked directly into velvety steamed or cold milk.', notes: 'Earthy Umami, Creamy Sweetness, Vegetal Depth', pair: 'Savory Chicken Sausage Roll' },
+                { name: 'Pure Matcha and Espresso Fusion', label: 'Matcha Espresso', img: 'assets/teavana/iced/IcedMatchaandEspressoFusion.jpg', desc: 'Beautifully layered beverage mixing premium matcha green tea with fresh milk and our bold signature espresso shots.', notes: 'Layered Green Tea Earthiness, Sharp Espresso Punch', pair: 'Chocolate Doughnut' },
+                { name: 'Black Tea Latte', label: 'Black Tea Latte', img: 'assets/teavana/iced/IcedBlackTeaLatte.jpg', desc: 'Full-bodied black tea concentrate combined smoothly with steamed milk and a soft foam crown.', notes: 'Malty Rich Black Tea, Smooth Milkiness', pair: 'Classic Belgian Waffle' },
+                { name: 'Chai Tea Latte', label: 'Chai Latte', img: 'assets/teavana/iced/IcedChaiTeaLatte.jpg', desc: 'Black tea infused with clove, cardamom, cinnamon, and ginger, topped with milk foam.', notes: 'Warm Baking Spices, Sweet Black Tea, Milky Balance', pair: 'Glazed Cinnamon Roll' },
+                { name: 'Iced Shaken Hibiscus Tea with Pomegranate Pearls', label: 'Hibiscus Pearls', img: 'assets/teavana/iced/IcedShakenHibiscusTeawithPomegranatePearls.jpg', desc: 'Tart Hibiscus tea shaken bright with ice and complete with bursting pomegranate juice pearls.', notes: 'Tangy Floral Hibiscus, Sweet Pop Pearls', pair: 'Classic Butter Croissant' },
+                { name: 'Iced Ruby Grapefruit and Honey Black Tea', label: 'Grapefruit Honey Black', img: 'assets/teavana/iced/IcedShakenBlackTeawithRubyGrapefruitandHoney.jpg', desc: 'Traditional black tea layered with zesty ruby grapefruit sauce and sweetened smoothly with natural local honey.', notes: 'Zesty Red Citrus, Floral Sweet Honey, Robust Tea Base', pair: 'Glazed Lemon Loaf Cake' },
+                { name: 'Iced Vanilla Cold Foam Coffee Jelly Black Tea', label: 'Coffee Jelly Foam Tea', img: 'assets/teavana/iced/VanillaColdFoamIcedShakenBlackTeawithCoffeeJelly.jpg', desc: 'Shaken black tea combined with textured coffee jelly, topped with a thick crown of sweet vanilla cold foam.', notes: 'Chewy Jelly, Rich Vanilla Milk Foam, Clean Tea Base', pair: 'Savory Chicken Sausage Roll' },
+                { name: 'Full Leaf Brewed Tea', label: 'Full Leaf Tea', img: 'assets/teavana/hot/FullLeafBrewedTea.jpg', desc: 'Premium whole leaf sachets steeped fresh. Selections include English Breakfast, Earl Grey, Emperor’s Clouds & Mist, Mint Blend, or Chamomile.', notes: 'Aromatic Botanicals, Premium Whole Tea Leaves', pair: 'Classic Butter Croissant' }
+            ],
+            refreshers: [
+                { name: 'Pink Drink with Strawberry Açaí Starbucks Refreshers™ Beverage', label: 'Pink Drink', img: 'assets/refreshers/PinkDrink.jpeg', desc: 'Sweet strawberry flavors accented by passion fruit and combined with light, creamy coconut milk.', notes: 'Sweet Strawberry, Passion Fruit, Creamy Coconut', pair: 'Classic Butter Croissant' },
+                { name: 'Strawberry Açaí with Lemonade Starbucks Refreshers™ Beverage', label: 'Strawberry Lemonade', img: 'assets/refreshers/StrawberryAcai.jpeg', desc: 'Tangy fruit notes of sweet strawberry and passion fruit shaken clean over premium lemonade fractions and real fruit.', notes: 'Tart Zesty Citrus, Crisp Strawberry Base, Very Sweet', pair: 'Classic Butter Croissant' },
+                { name: 'Mango Dragonfruit with Lemonade Starbucks Refreshers™ Beverage', label: 'Mango Lemonade', img: 'assets/refreshers/MangoLemonade.jpeg', desc: 'Sweet mango and exotic dragonfruit essences combined together with whole real fruit pieces and tangy fresh lemonade.', notes: 'Tropical Sweet Mango, Bold Zesty Lemonade, Vibrant Contrast', pair: 'Glazed Cinnamon Roll' },
+                { name: 'Dragon Drink with Mango Dragonfruit Starbucks Refreshers™ Beverage', label: 'Dragon Drink', img: 'assets/refreshers/DragonDrink.jpeg', desc: 'A delightful blend of sweet mango and dragonfruit flavors shaken up with creamy coconut milk over ice.', notes: 'Exotic Dragonfruit, Mango Sweetness, Creamy Coconut', pair: 'Glazed Lemon Loaf Cake' }
+            ],
+            chocolate: [
+                { name: 'Signature Hot Chocolate', label: 'Hot Chocolate', img: 'assets/Chocolate/SignatureHotChocolate.jpeg', desc: 'Steamed milk combined flawlessly with premium cocoa, topped elegantly with classic whipped cream.', notes: 'Deep Cocoa Body, Silky Milk, Sweet Whipped Layer', pair: 'Dark Chocolate Fudge Brownie' },
+                { name: 'Iced Signature Chocolate', label: 'Iced Chocolate', img: 'assets/Chocolate/iced/IcedSignatureChocolate.jpg', desc: 'Rich bittersweet chocolate cocoa sauce whirled evenly into fresh whole milk over ice architectures.', notes: 'Cold Milky Chocolate, Deep Cocoa notes, Light Refreshment', pair: 'Dark Chocolate Fudge Brownie' }
+            ]
+        };
+
+        // Complete Starbucks Whole Coffee Beans Catalog
+        const starbucksCoffeeBeans = [
+            // Blonde Roasts
+            {
+                name: "Starbucks® Veranda Blend®",
+                roast: "Blonde Roast",
+                history: "In Latin America, coffee farms are often run by families, with their own homes right on the land where the coffee grows. We’ve sipped coffee with these farmers for decades, sitting on their verandas, overlooking the lush beauty of the coffee trees. Most of the time it was a lightly roasted coffee like this one.",
+                description: "Mellow and soft, this coffee features a delightfully bright acidity and a light body that makes it incredibly approachable and easy-drinking.",
+                flavorNotes: "Toasted Nuts, Milk Chocolate, Soft Malt",
+                brewingMethod: "Pour-Over or Drip Coffee Maker",
+                bestFoodPair: "Butter Croissant, Madeleine Cookies, or Avocado Toast",
+                img: 'assets/wholebean/verandablend.jpeg'
+            },
+            {
+                name: "Starbucks® Blonde Espresso Roast",
+                roast: "Blonde Roast",
+                history: "A special blend of beans from Latin America and East Africa that we roast to bring out the sweet, vibrant notes of the coffee. This lighter take on our classic espresso offers a smooth, well-rounded profile.",
+                description: "Delightfully sweet and smooth, delivering a softer taste profile that highlights delicate flavor complexities without the roasty edge.",
+                flavorNotes: "Bright Citrus, Sweet Caramel, Honeyed undertones",
+                brewingMethod: "Espresso Machine or Aeropress",
+                bestFoodPair: "Glazed Lemon Loaf Cake or Vanilla Bean Scones",
+                img: imgEspresso
+            },
+            {
+                name: "Starbucks® Green Apron Blend™",
+                roast: "Blonde Roast",
+                history: "Co-created with over 30,000 Starbucks store partners (baristas), this blend reflects the dynamic ideas and collective dedication of the people who wear the green apron every single day.",
+                description: "A bright, lively, and highly approachable blend celebrating our community roots and daily service dedication.",
+                flavorNotes: "Honey Orange, Graham Cracker, Light Citrus zest",
+                brewingMethod: "Pour-Over or Iced Drip",
+                bestFoodPair: "Classic Sugar Cookies or Blueberry Muffins",
+                img: imgBrewed
+            },
+            // Medium Roasts
+            {
+                name: "Starbucks® Pike Place® Roast",
+                roast: "Medium Roast",
+                history: "Named after our very first store in Seattle’s Pike Place Market, which opened its doors in 1971. This blend was created in 2008 to be the ultimate, smooth, all-day brewed coffee that represents the very heritage of Starbucks history.",
+                description: "A well-rounded, smooth, and balanced Latin American blend designed to be perfectly consistent and delicious from the first sip to the last.",
+                flavorNotes: "Chocolate, Praline, Toasted Nuts",
+                brewingMethod: "Drip Coffee Maker or Coffee Press",
+                bestFoodPair: "Peanut Butter toast, Oatmeal Chocolate Chip Cookies, or Cinnamon Rolls",
+                img: 'assets/wholebean/pikeplace.jpeg'
+            },
+            {
+                name: "Starbucks® House Blend",
+                roast: "Medium Roast",
+                history: "This is the very first blend we ever created for our customers back in 1971. It set the course for how our master blenders and roasters approach coffee to this very day.",
+                description: "A simple, clean blend of fine Latin American beans roasted to a shimmering, dark chestnut color. Loaded with flavor, balancing nut and cocoa notes.",
+                flavorNotes: "Toasted Nuts, Rich Cocoa, Balanced Sweetness",
+                brewingMethod: "Drip Coffee Maker or Pour-Over",
+                bestFoodPair: "Banana Nut Loaf, Chocolate Chip Cookies, or Toasted Almonds",
+                img: 'assets/wholebean/houseblend.jpeg'
+            },
+            {
+                name: "Starbucks® Colombia",
+                roast: "Medium Roast",
+                history: "We’ve always loved coffee from Colombia. And we’re never reminded of that love more than when we’re traveling to the coffee farms, driving down treacherous dirt roads with a sheer cliff wall on one side.",
+                description: "A single-origin classic boasting a round body, juicy flavor profile, and a signature crisp, nutty finish that lingers comfortably.",
+                flavorNotes: "Juicy Citrus, Fresh Walnut, Mild Floral notes",
+                brewingMethod: "Coffee Press or Pour-Over",
+                bestFoodPair: "Pecan Tarts, Walnut Brownies, or Apple Fritters",
+                img: 'assets/wholebean/colombia.jpeg'
+            },
+            {
+                name: "Starbucks® Guatemala Antigua",
+                roast: "Medium Roast",
+                history: "Sourced from the valley of Antigua, surrounded by three majestic volcanoes. The unique volcanic soil and microclimate provide the perfect template for elegant beans.",
+                description: "An elegant, multi-layered single-origin masterpiece showing off a refined, powdery cocoa texture and subtle, soft baking spice accents.",
+                flavorNotes: "Soft Spices, Cocoa Dust, Earthy Caramel",
+                brewingMethod: "Coffee Press (French Press) or Pour-Over",
+                bestFoodPair: "Chocolate Truffles, Cinnamon Rolls, or Oatmeal Raisin Cookies",
+                img: 'assets/wholebean/guatemala.jpeg'
+            },
+            {
+                name: "Starbucks® Siren's Blend™",
+                roast: "Medium Roast",
+                history: "Inspired by the trailblazing women of the coffee industry. This blend brings together East African and Latin American beans, honoring the impact women make at every stage of the coffee lifecycle.",
+                description: "Juicy, complex, and highly expressive, delivering layers of bright fruit and chocolate components with distinct clarity.",
+                flavorNotes: "Juicy Citrus, Sweet Chocolate, Wild Berries",
+                brewingMethod: "Pour-Over or Cold Brew",
+                bestFoodPair: "Strawberry Cheesecake, Fruit Tarts, or Lemon Scones",
+                img: imgBrewed
+            },
+            // Dark Roasts
+            {
+                name: "Starbucks® Caffè Verona®",
+                roast: "Dark Roast",
+                history: "Originally created for a Seattle restaurant in 1975 as 'Jake’s Blend,' people loved it so much we started scooping it in our stores. It was later named Verona after the city of romance, capturing the deep passion and love for coffee it inspires.",
+                description: "A multi-region blend with a full body, low acidity, and a deep, comforting sweetness that lingers beautifully.",
+                flavorNotes: "Dark Cocoa, Caramelized Sugar, Roasty Sweetness",
+                brewingMethod: "Coffee Press (French Press) or Espresso",
+                bestFoodPair: "Chocolate Truffles, New York Cheesecake, or Brownies",
+                img: 'assets/wholebean/cafeverona.jpeg'
+            },
+            {
+                name: "Starbucks® Sumatra",
+                roast: "Dark Roast",
+                history: "Sourced from the lush Indonesian island of Sumatra, this single-origin coffee is processed using a traditional, rustic method called 'Giling Basah' (wet-hulling), which gives it its unmistakably bold and unique flavor profile.",
+                description: "Big and bold with a heavy, syrupy body. It is completely distinctive, carrying a rustic, earthbound presence with virtually no acidity.",
+                flavorNotes: "Earthy-Herbal, Rustic Spices, Dried Herbs",
+                brewingMethod: "Coffee Press (French Press)",
+                bestFoodPair: "Cheese Danish, Savory Pastries, Cinnamon Buns, or Rich Cheese",
+                img: 'assets/wholebean/sumatra.jpeg'
+            },
+            {
+                name: "Starbucks® Espresso Roast",
+                roast: "Dark Roast",
+                history: "Back in 1975, we started a quest for the perfect combination of beans and roasting parameters. Months of intense experimentation led to the very recipe you hold now—a blend so consistent we haven’t changed it since.",
+                description: "The absolute heart and soul of our handcrafted espresso beverages. Intense, robust, and beautifully caramelly in its profile architecture.",
+                flavorNotes: "Molasses, Dark Caramel, Rich Smokiness",
+                brewingMethod: "Espresso Machine or Stovetop Moka Pot",
+                bestFoodPair: "Dark Chocolate Cake, Caramel Brownies, or Molasses Cookies",
+                img: 'assets/wholebean/espresso.jpeg'
+            },
+            {
+                name: "Starbucks® Italian Roast",
+                roast: "Dark Roast",
+                history: "This quintessential dark roast blend is expertly engineered to highlight depth and sweetness, offering an intense profile that showcases our signature roasting craft.",
+                description: "Deep, dark, and highly robust, pulling forward a sweeter profile layer than French Roast while retaining heavy flavor boundaries.",
+                flavorNotes: "Dark Cocoa, Toasted Marshmallow, Burnt Sugar",
+                brewingMethod: "Coffee Press or Drip Maker",
+                bestFoodPair: "Caramel Tarts, Chocolate Doughnuts, or Tiramisu",
+                img: 'assets/wholebean/italian.jpeg'
+            },
+            {
+                name: "Starbucks® French Roast",
+                roast: "Dark Roast",
+                history: "Conceived in 1971, this is our darkest roast profile. Our master roasters push these beans way past their second crack, demanding absolute vigilance to unlock the smokiest notes possible.",
+                description: "Bluntly smoky, intensely bold, and remarkably light-bodied, offering an unapologetic cup designed for lovers of dark roasting.",
+                flavorNotes: "Smoky Charcoal, Dark Cacao, Intense Roastiness",
+                brewingMethod: "Coffee Press (French Press)",
+                bestFoodPair: "Dark Chocolate Fudge, Espresso Brownies, or Roasted Nuts",
+                img: imgBrewed
+            }
+        ];
+
+        // Exclusive Premium Reserve Layouts Database Catalog
+        const reserveExclusives = {
+            drinks: [
+                { name: 'Hiraya Latte', price: '₱275.00', desc: 'Exclusively crafted flagship formulation. Signature Reserve espresso paired with white chocolate mocha, rich breve base, local salted caramel elements, and artisanal Turkish coffee dust sprinkles.', img: imgBrewed },
+                { name: 'Hazelnut Bianco Latte', price: '₱230.00', desc: 'An aromatic micro-foam masterwork infusing complex double shot Reserve extractions directly with custom house-steamed hazelnut praline milk processing.', img: imgEspresso },
+                { name: 'Shakerato Bianco', price: '₱200.00', desc: 'High-intensity espresso fractions shaken forcefully over clear ice cubes, served layered beneath a floating, sweet velvet cloud of house vanilla cream.', img: imgEspresso },
+                { name: 'Dark Chocolate Mocha', price: '₱205.00', desc: 'An elevated, deeply roasty hot mocha profile utilizing high-percentage premium dark cocoa solids melted directly inside single-origin Reserve espresso extractions.', img: imgEspresso },
+                { name: 'Classic Affogato', price: '₱240.00', desc: 'A dessert-tier integration bringing together a hot, concentrated double shot of Reserve espresso poured over a solid scoop of premium vanilla bean ice cream.', img: imgBrewed }
+            ],
+            pastries: [
+                { name: 'Kouign-Amann', price: '₱145.00', desc: 'Authentic Breton classic engineered with laminated pastry dough layers, rich French butter blocks, and structural sugars, baked until thoroughly caramelized.', img: imgTea },
+                { name: 'Banana Hazelnut Pain Suisse', price: '₱195.00', desc: 'Flaky, buttery brioche casing loaded completely with high-grade banana hazelnut center purees and premium dark chocolate chip matrices.', img: imgTea },
+                { name: 'Doughssant', price: '₱195.00', desc: 'Artisanal hybrid baking cross-joining the structured, multi-tier flakiness of a premium croissant inside a ringed doughnut layout, dusted in warm cinnamon sugar.', img: imgTea },
+                { name: 'Chocolate Eclair Doughnut', price: '₱105.00', desc: 'Soft dough ring profile loaded interiorly with a classic silky eclair vanilla pastry cream and finished beneath uniform milk chocolate curls.', img: imgTea },
+                { name: 'Blueberry Cheese Pocket', price: '₱115.00', desc: 'Crisp cookie-crust pastry wrapping surrounding a robust, tart local blueberry compote combined evenly with smooth sweetened cream cheese block sections.', img: imgTea },
+                { name: 'Mocha Pistachio Croquant', price: '₱185.00', desc: 'Elevated biscuit bar base layered cleanly with a crunchy kataifi middle section, silky premium pistachio mousse, and ground green pistachios.', img: imgTea }
+            ]
+        };
+
+        // Render Starbucks Coffee Bean catalog grid
+        function buildStaticMenuGrid() {
+            const gridTarget = document.getElementById('full-menu-grid-target');
+            gridTarget.innerHTML = '';
+            
+            starbucksCoffeeBeans.forEach(bean => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${bean.img}" alt="${bean.name}">
+                    <h3>${bean.name}</h3>
+                    <div>
+                        <span class="roast-badge ${bean.roast.toLowerCase().replace(" ", "-")}">
+                            ${bean.roast}
+                        </span>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 10px;">"${bean.description}"</p>
+                    <p style="font-size: 0.8rem; text-align: left; margin-bottom: 15px; opacity: 0.85;">
+                        <strong>Heritage Story:</strong> ${bean.history}
+                    </p>
+                    <div class="card-meta">
+                        <div style="margin-bottom: 4px;"><strong style="color:var(--primary-brand);">Flavor Notes:</strong> ${bean.flavorNotes}</div>
+                        <div style="margin-bottom: 4px;"><strong style="color:var(--primary-brand);">Brewing Method:</strong> ${bean.brewingMethod}</div>
+                        <div><strong style="color:#b97d10;">Best Food Pair:</strong> ${bean.bestFoodPair}</div>
+                    </div>
+                `;
+                gridTarget.appendChild(card);
+            });
+        }
+
+        // Render exclusive premium Reserve layouts
+        function buildReserveGrids() {
+            const drinksTarget = document.getElementById('reserve-drinks-grid');
+            const pastriesTarget = document.getElementById('reserve-pastries-grid');
+            
+            drinksTarget.innerHTML = '';
+            pastriesTarget.innerHTML = '';
+
+            // Inject Reserve Beverages
+            reserveExclusives.drinks.forEach(drink => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.borderTop = "4px solid var(--accent-gold)";
+                card.innerHTML = `
+                    <img src="${drink.img}" alt="${drink.name}">
+                    <h3 style="color:var(--accent-gold);">${drink.name}</h3>
+                    <p style="opacity:0.8;">${drink.desc}</p>
+                    <span class="price-tag">${drink.price}</span>
+                `;
+                drinksTarget.appendChild(card);
+            });
+
+            // Inject Reserve Pastries
+            reserveExclusives.pastries.forEach(pastry => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.borderTop = "4px solid var(--accent-gold)";
+                card.innerHTML = `
+                    <img src="${pastry.img}" alt="${pastry.name}">
+                    <h3 style="color:var(--accent-gold);">${pastry.name}</h3>
+                    <p style="opacity:0.8;">${pastry.desc}</p>
+                    <span class="price-tag">${pastry.price}</span>
+                `;
+                pastriesTarget.appendChild(card);
+            });
+        }
+
+        // Branch search framework filter
+        function filterBranches() {
+            const query = document.getElementById('branch-search').value.toLowerCase();
+            const branchCards = document.querySelectorAll('.branch-card');
+            
+            branchCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if(text.includes(query)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Interactive Signature Workspace Step 1 Category Tabs Routing
+        function switchCategory(categoryKey, tabElement) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            tabElement.classList.add('active');
+            
+            document.getElementById('sticker-display').innerHTML = `<p style="color:#777; font-style:italic;">Pick a signature sticker variant above to pair your sip perfectly.</p>`;
+            
+            const container = document.getElementById('dynamic-sticker-list');
+            container.innerHTML = ''; 
+            
+            const items = signatureData[categoryKey] || [];
+            items.forEach(item => {
+                const stickerDiv = document.createElement('div');
+                stickerDiv.className = 'sticker';
+                stickerDiv.onclick = function() { 
+                    selectSticker(this, item.name, item.img, item.desc, item.notes, item.pair); 
+                };
+                
+                stickerDiv.innerHTML = `
+                    <img src="${item.img}" class="sticker-img" alt="${item.label}">
+                    <div class="sticker-label">${item.label}</div>
+                `;
+                container.appendChild(stickerDiv);
+            });
+        }
+
+        // Interactive Signature Workspace Step 2 Variant Selection Processing
+        function selectSticker(element, name, imgUrl, description, notes, pastry) {
+            document.querySelectorAll('.sticker').forEach(s => s.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const displayPod = document.getElementById('sticker-display');
+            displayPod.innerHTML = `
+                <div class="drink-profile" style="display: flex; gap: 30px; align-items: center; flex-wrap: wrap;">
+                    <img src="${imgUrl}" class="showcase-frame" alt="${name}">
+                    
+                    <div style="flex: 1; min-width: 250px;">
+                        <h3 style="color:var(--primary-brand); margin-bottom:8px; font-size: 1.4rem;">${name}</h3>
+                        <p style="line-height:1.6; color:var(--text-dark); max-width:600px; margin-bottom:15px; opacity: 0.9; font-size:0.95rem;">${description}</p>
+                        
+                        <div style="display: flex; gap: 30px; border-top: 1px solid var(--gray-border); padding-top: 15px; flex-wrap: wrap; width: 100%;">
+                            <div>
+                                <span style="font-weight: 700; font-size: 0.82rem; text-transform: uppercase; color: var(--primary-brand); display: block; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-leaf"></i> Flavor Notes
+                                </span>
+                                <span style="font-size: 0.95rem; font-weight: 600; color:var(--text-dark);">${notes}</span>
+                            </div>
+                            <div>
+                                <span style="font-weight: 700; font-size: 0.82rem; text-transform: uppercase; color: #b97d10; display: block; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-cookie-bite"></i> Perfect Pastry Match
+                                </span>
+                                <span style="font-size: 0.95rem; font-weight: 600; background: rgba(185, 125, 16, 0.1); padding: 4px 12px; border-radius: 20px; color: #b97d10; display: inline-block;">
+                                    ${pastry}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Animated Screen Navigation Router Script
+        function navigateTo(pageId) {
+            const overlay = document.getElementById('transition-overlay');
+            overlay.classList.add('animate');
+            
+            setTimeout(() => {
+                // Apply black and gold theme variables dynamically if routing to the Reserve screen
+                if (pageId === 'reserve') {
+                    document.body.classList.add('reserve-theme');
+                } else {
+                    document.body.classList.remove('reserve-theme');
+                }
+
+                document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+                const targetedNavLink = document.getElementById(`nav-${pageId}`);
+                if(targetedNavLink) targetedNavLink.classList.add('active');
+
+                document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-screen'));
+                const targetedScreen = document.getElementById(`screen-${pageId}`);
+                if(targetedScreen) targetedScreen.classList.add('active-screen');
+                
+                window.scrollTo(0,0);
+            }, 500);
+
+            setTimeout(() => {
+                overlay.classList.remove('animate');
+            }, 1200);
+        }
+
+        // Application initial boot initialization loops
+        window.onload = function() {
+            switchCategory('espresso', document.querySelector('.category-tabs .tab-btn'));
+            buildStaticMenuGrid();
+            buildReserveGrids();
+        };
+    </script>
+</body>
+</html>
